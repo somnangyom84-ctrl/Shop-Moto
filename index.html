@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moto Shop Cambodia - ហាងម៉ូតូ</title>
+    <!-- Bootstrap 5.3 + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bayon&family=Black+Ops+One&family=Fasthand&family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
+        :root {
+            --moto-red: #dc3545;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: #f8f9fa;
+            font-family: "Bayon", sans-serif;
+        }
+        .navbar {
+            background-color: #1a1a1a !important;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .hero {
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://picsum.photos/id/1016/1920/800');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(220, 53, 69, 0.3);
+        }
+        .card-img-top {
+            height: 220px;
+            object-fit: cover;
+        }
+        .btn-moto {
+            background-color: var(--moto-red);
+            border: none;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-moto:hover {
+            background-color: #bb2d3b;
+            transform: translateY(-2px);
+        }
+        .price {
+            color: var(--moto-red);
+            font-size: 1.4rem;
+            font-weight: 100;
+        }
+        .offcanvas {
+            background-color: #f8f9fa;
+        }
+        .toast {
+            background-color: #1a1a1a;
+            color: white;
+        }
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: var(--moto-red);
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        /* Search */
+        #searchInput {
+            max-width: 280px;
+            background-color: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+        }
+        #searchInput::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+        #searchInput:focus {
+            background-color: white;
+            color: #212529;
+            box-shadow: 0 0 0 0.25rem rgba(220,53,69,0.25);
+        }
+        #noResults {
+            display: none;
+            text-align: center;
+            padding: 4rem 1rem;
+            color: #6c757d;
+            font-size: 1.4rem;
+            background: white;
+            border-radius: 15px;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        /* Contact cards */
+        .contact-card {
+            transition: all 0.35s ease;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 100%;
+        }
+        .contact-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgba(220, 53, 69, 0.25) !important;
+        }
+        .contact-card i {
+            transition: transform 0.4s ease;
+        }
+        .contact-card:hover i {
+            transform: scale(1.15) rotate(8deg);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-3" href="#">
+            <i class="bi bi-bicycle"></i> Moto Shop
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link text-white" href="#products">ទំនិញ</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="#" onclick="showAccount()">គណនី</a></li>
+            </ul>
+            <form class="d-flex me-3" role="search">
+                <input id="searchInput" class="form-control me-2" type="search" placeholder="ស្វែងរកម៉ូតូ..." aria-label="Search">
+            </form>
+            <button onclick="showCart()" class="btn btn-outline-light position-relative ms-3">
+                <i class="bi bi-cart3 fs-4"></i>
+                <span id="cartCountBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<div class="hero text-center">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-3">Moto Shop Cambodia</h1>
+        <p class="lead mb-4">ម៉ូតូថ្មី គុណភាពខ្ពស់ • តម្លៃពិត • បង់ប្រាក់ងាយស្រួល</p>
+        <button onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})" 
+                class="btn btn-moto btn-lg px-5 py-3 rounded-pill shadow">
+            ទិញឥឡូវនេះ
+        </button>
+    </div>
+</div>
+
+<!-- Products Section -->
+<section id="products" class="py-5">
+    <div class="container">
+        <h2 class="text-center section-title mb-5 fw-bold fs-1">ទំនិញពេញនិយម</h2>
+        <div class="row g-4" id="productGrid">
+            <!-- Products populated by JS -->
+        </div>
+        <div id="noResults">
+            <i class="bi bi-search display-1 d-block mb-3 text-muted"></i>
+            មិនមានទំនិញត្រូវនឹងការស្វែងរកទេ...
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <h2 class="text-center section-title mb-5 fw-bold fs-1">ទាក់ទងមកយើងខ្ញុំ</h2>
+        <p class="text-center lead mb-5">សួរសំណួរ • ស្នើសុំព័ត៌មាន • បញ្ជាក់ស្តុក • យើងរីករាយជួយអ្នកជានិច្ច</p>
+        
+        <div class="row justify-content-center g-4">
+            <div class="col-md-4 col-sm-6">
+                <a href="https://www.facebook.com/share/1EJyuHEjFu/?mibextid=wwXIfr" target="_blank" class="text-decoration-none">
+                    <div class="card contact-card text-center border-0 shadow-sm h-100">
+                        <div class="card-body py-5">
+                            <i class="bi bi-facebook display-1 text-primary mb-4 d-block"></i>
+                            <h4 class="fw-bold">Facebook</h4>
+                            <p class="text-muted mt-2">ឆ្លើយតបរហ័ស 24/7</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-md-4 col-sm-6">
+                <a href="https://t.me/somnangyom" target="_blank" class="text-decoration-none">
+                    <div class="card contact-card text-center border-0 shadow-sm h-100">
+                        <div class="card-body py-5">
+                            <i class="bi bi-telegram display-1 text-info mb-4 d-block"></i>
+                            <h4 class="fw-bold">Telegram</h4>
+                            <p class="text-muted mt-2">ផ្ញើសារផ្ទាល់ • មាន Channel ផង</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-md-4 col-sm-6">
+                <a href="Somnangyom84@gmail.com" class="text-decoration-none">
+                    <div class="card contact-card text-center border-0 shadow-sm h-100">
+                        <div class="card-body py-5">
+                            <i class="bi bi-envelope-at display-1 text-danger mb-4 d-block"></i>
+                            <h4 class="fw-bold">Email</h4>
+                            <p class="text-muted mt-2">Somnangyom84@gmail.com</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white py-5">
+    <div class="container text-center">
+        <p class="mb-1">© 2026 Moto Shop Cambodia • Phnom Penh</p>
+        <p class="small text-muted">Made with for Cambodian riders</p>
+    </div>
+</footer>
+
+<!-- Cart Offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+    <div class="offcanvas-header bg-dark text-white">
+        <h5 class="offcanvas-title" id="cartOffcanvasLabel">🛒 កន្ត្រកទំនិញ</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body" id="cartItems">
+        <!-- Cart items populated by JS -->
+    </div>
+    <div class="offcanvas-footer p-3 border-top bg-light">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <strong class="fs-5">សរុប:</strong>
+            <strong class="fs-3 text-danger" id="cartTotal">$0</strong>
+        </div>
+        <button onclick="proceedToCheckout()" class="btn btn-moto w-100 py-3 fs-5 rounded-pill">
+            បន្តទៅកាន់ការបង់ប្រាក់
+        </button>
+    </div>
+</div>
+
+<!-- Account Modal -->
+<div class="modal fade" id="accountModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title">👤 គណនីអ្នកប្រើ</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-0" id="accountBody">
+                <!-- Login / Register or Profile populated by JS -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Checkout Modal -->
+<div class="modal fade" id="checkoutModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">💳 បង់ប្រាក់</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="checkoutForm">
+                    <div class="mb-3">
+                        <label class="form-label">ឈ្មោះពេញ</label>
+                        <input type="text" class="form-control" id="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">អាសយដ្ឋានដឹកជញ្ជូន</label>
+                        <textarea class="form-control" id="address" rows="3" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">ទូរស័ព្ទ</label>
+                        <input type="tel" class="form-control" id="phone" required>
+                    </div>
+                    
+                    <h6 class="mt-4">វិធីបង់ប្រាក់</h6>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="payment" id="cod" value="COD" checked>
+                        <label class="form-check-label" for="cod">បង់ប្រាក់ពេលទទួល (Cash on Delivery)</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="payment" id="card" value="Card">
+                        <label class="form-check-label" for="card">កាតឥណទាន / កាតធនាគារ</label>
+                    </div>
+
+                    <!-- Card details (hidden by default) -->
+                    <div id="cardDetails" class="mt-3 d-none">
+                        <div class="row">
+                            <div class="col-12 mb-3">
+                                <label>លេខកាត</label>
+                                <input type="text" class="form-control" placeholder="4242 4242 4242 4242" maxlength="19">
+                            </div>
+                            <div class="col-6">
+                                <label>ផុតកំណត់</label>
+                                <input type="text" class="form-control" placeholder="MM/YY">
+                            </div>
+                            <div class="col-6">
+                                <label>CVV</label>
+                                <input type="text" class="form-control" placeholder="123" maxlength="4">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">បោះបង់</button>
+                <button onclick="processPayment()" class="btn btn-moto px-5">បង់ប្រាក់ឥឡូវ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal fade" id="successModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center">
+            <div class="modal-body py-5">
+                <i class="bi bi-check-circle-fill text-success" style="font-size: 4rem;"></i>
+                <h3 class="mt-3 text-success">ការបញ្ជាទិញបានជោគជ័យ!</h3>
+                <p class="text-muted">លេខបញ្ជាទិញ: <strong id="orderIdDisplay"></strong></p>
+                <p>អ្នកអាចតាមដាននៅក្នុងគណនីរបស់អ្នក</p>
+                <button onclick="closeSuccessModal()" class="btn btn-moto mt-3">តាមដានការបញ្ជាទិញ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 9999"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ==================== DATA ====================
+let products = [
+    { id: 1, name: "Honda Wave 110", price: 1250, img: "https://www.ncxhonda.com/motorcycles/storage/app/uploads/360/AFB110MDS-CA/Honda_Wave360-8.jpg" },
+    { id: 2, name: "Yamaha Exciter 155", price: 2850, img: "https://imgcdn.zigwheels.vn/medium/gallery/exterior/80/1028/yamaha-exciter-47865.jpg" },
+    { id: 3, name: "Honda CBR 150R", price: 4500, img: "https://d29c80i09kxy2a.cloudfront.net/custom/motorcycle-model-photo/mobile/gallery/honda-cbr150r-686491309a8fd.jpg" },
+    { id: 4, name: "Yamaha R15 V4", price: 5200, img: "https://imgd.aeplcdn.com/1056x594/n/aqhs8ib_1900629.png?q=80" },
+    { id: 5, name: "Suzuki GSX-R150", price: 4200, img: "https://imgcdn.zigwheels.co.th/large/gallery/exterior/94/3217/suzuki-gsx-r150-slant-rear-view-full-image-945696.jpg" },
+    { id: 6, name: "Kawasaki Ninja 400", price: 7800, img: "https://imgd.aeplcdn.com/1056x594/n/bw/models/colors/kawasaki-select-model-metallic-carbon-gray-1676441556058.png?q=80" }
+    
+];
+
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+let orders = JSON.parse(localStorage.getItem('orders')) || [];
+let users = JSON.parse(localStorage.getItem('users')) || [];
+
+// ==================== RENDER PRODUCTS ====================
+function renderProducts(filteredProducts = products) {
+    const grid = document.getElementById('productGrid');
+    grid.innerHTML = filteredProducts.map(product => `
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100">
+                <img src="${product.img}" class="card-img-top" alt="${product.name}">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">${product.name}</h5>
+                    <p class="price mt-auto">$${product.price}</p>
+                    <button onclick="addToCart(${product.id})" class="btn btn-moto w-100">
+                        <i class="bi bi-cart-plus fw-bolder"></i> បញ្ចូលកន្ត្រក
+                    </button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ==================== SEARCH ====================
+function initSearch() {
+    const searchInput = document.getElementById('searchInput');
+    const productGrid = document.getElementById('productGrid');
+    const noResults = document.getElementById('noResults');
+
+    searchInput.addEventListener('input', function() {
+        const query = this.value.toLowerCase().trim();
+
+        const filtered = products.filter(product => 
+            product.name.toLowerCase().includes(query)
+        );
+
+        if (filtered.length === 0 && query !== '') {
+            productGrid.style.display = 'none';
+            noResults.style.display = 'block';
+        } else {
+            productGrid.style.display = '';
+            noResults.style.display = 'none';
+        }
+
+        renderProducts(filtered);
+    });
+}
+
+// ==================== CART FUNCTIONS ====================
+function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    const existing = cart.find(item => item.id === id);
+    
+    if (existing) {
+        existing.qty++;
+    } else {
+        cart.push({...product, qty: 1});
+    }
+    
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount();
+    showToast(`${product.name} បានបញ្ចូលកន្ត្រក!`);
+}
+
+function updateCartCount() {
+    const count = cart.reduce((sum, item) => sum + item.qty, 0);
+    document.getElementById('cartCountBadge').textContent = count;
+}
+
+function renderCart() {
+    const container = document.getElementById('cartItems');
+    if (cart.length === 0) {
+        container.innerHTML = `<div class="text-center py-5"><i class="bi bi-cart-x display-1 text-muted"></i><p class="mt-3">កន្ត្រកទទេ</p></div>`;
+        document.getElementById('cartTotal').textContent = '$0';
+        return;
+    }
+
+    let html = '';
+    let total = 0;
+
+    cart.forEach((item, index) => {
+        const itemTotal = item.price * item.qty;
+        total += itemTotal;
+        html += `
+            <div class="d-flex mb-3 border-bottom pb-3">
+                <img src="${item.img}" class="rounded" style="width:80px; height:80px; object-fit:cover;">
+                <div class="ms-3 flex-grow-1">
+                    <h6>${item.name}</h6>
+                    <p class="text-muted small">$${item.price} × ${item.qty}</p>
+                    <div class="d-flex align-items-center gap-2">
+                        <button onclick="changeQty(${index}, -1)" class="btn btn-sm btn-outline-secondary">-</button>
+                        <span class="mx-2 fw-bold">${item.qty}</span>
+                        <button onclick="changeQty(${index}, 1)" class="btn btn-sm btn-outline-secondary">+</button>
+                        <button onclick="removeFromCart(${index})" class="btn btn-sm btn-outline-danger ms-auto"><i class="bi bi-trash"></i></button>
+                    </div>
+                </div>
+                <div class="text-end">
+                    <p class="fw-bold">$${itemTotal}</p>
+                </div>
+            </div>
+        `;
+    });
+
+    container.innerHTML = html;
+    document.getElementById('cartTotal').textContent = '$' + total;
+}
+
+function changeQty(index, change) {
+    cart[index].qty += change;
+    if (cart[index].qty < 1) cart[index].qty = 1;
+    localStorage.setItem('cart', JSON.stringify(cart));
+    renderCart();
+    updateCartCount();
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    renderCart();
+    updateCartCount();
+}
+
+function showCart() {
+    renderCart();
+    const offcanvas = new bootstrap.Offcanvas(document.getElementById('cartOffcanvas'));
+    offcanvas.show();
+}
+
+function proceedToCheckout() {
+    if (cart.length === 0) return;
+    const offcanvas = bootstrap.Offcanvas.getInstance(document.getElementById('cartOffcanvas'));
+    if (offcanvas) offcanvas.hide();
+    
+    const checkoutModal = new bootstrap.Modal(document.getElementById('checkoutModal'));
+    checkoutModal.show();
+    
+    document.querySelectorAll('input[name="payment"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            document.getElementById('cardDetails').classList.toggle('d-none', this.value !== 'Card');
+        });
+    });
+}
+
+// ==================== PAYMENT ====================
+function processPayment() {
+    const form = document.getElementById('checkoutForm');
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+
+    const payBtn = document.querySelector('#checkoutModal .btn-moto');
+    const originalText = payBtn.innerHTML;
+    payBtn.innerHTML = `<span class="spinner-border spinner-border-sm"></span> កំពុងដំណើរការ...`;
+    payBtn.disabled = true;
+
+    setTimeout(() => {
+        const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        const orderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
+        
+        const newOrder = {
+            id: orderId,
+            date: new Date().toLocaleDateString('km-KH'),
+            total: total,
+            items: [...cart],
+            status: 'កំពុងដឹកជញ្ជូន'
+        };
+        
+        orders.unshift(newOrder);
+        localStorage.setItem('orders', JSON.stringify(orders));
+        
+        cart = [];
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateCartCount();
+        
+        bootstrap.Modal.getInstance(document.getElementById('checkoutModal')).hide();
+        
+        document.getElementById('orderIdDisplay').textContent = orderId;
+        const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+        successModal.show();
+        
+        payBtn.innerHTML = originalText;
+        payBtn.disabled = false;
+    }, 1800);
+}
+
+function closeSuccessModal() {
+    bootstrap.Modal.getInstance(document.getElementById('successModal')).hide();
+    showAccount();
+}
+
+// ==================== ACCOUNT ====================
+function showAccount() {
+    const modal = new bootstrap.Modal(document.getElementById('accountModal'));
+    const body = document.getElementById('accountBody');
+    
+    if (currentUser) {
+        let ordersHTML = '<h5 class="mb-3">ការបញ្ជាទិញរបស់ខ្ញុំ</h5>';
+        if (orders.length === 0) {
+            ordersHTML += '<p class="text-muted">មិនទាន់មានការបញ្ជាទិញទេ</p>';
+        } else {
+            ordersHTML += `<table class="table table-hover"><thead><tr><th>លេខ</th><th>កាលបរិច្ឆេទ</th><th>សរុប</th><th>ស្ថានភាព</th></tr></thead><tbody>`;
+            orders.forEach(order => {
+                ordersHTML += `
+                    <tr>
+                        <td>${order.id}</td>
+                        <td>${order.date}</td>
+                        <td>$${order.total}</td>
+                        <td><span class="badge bg-success">${order.status}</span></td>
+                    </tr>`;
+            });
+            ordersHTML += '</tbody></table>';
+        }
+        
+        body.innerHTML = `
+            <div class="p-4">
+                <div class="d-flex align-items-center mb-4">
+                    <i class="bi bi-person-circle fs-1 text-primary me-3"></i>
+                    <div>
+                        <h4 class="mb-0">${currentUser.username}</h4>
+                        <small class="text-muted">ស្វាគមន៍មកកាន់ Moto Shop</small>
+                    </div>
+                </div>
+                ${ordersHTML}
+                <button onclick="logout()" class="btn btn-outline-danger w-100 mt-4">ចាកចេញ</button>
+            </div>
+        `;
+    } else {
+        body.innerHTML = `
+            <div class="p-4">
+                <ul class="nav nav-tabs mb-4" id="authTabs">
+                    <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#loginTab">ចូលគណនី</a></li>
+                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#registerTab">ចុះឈ្មោះ</a></li>
+                </ul>
+                
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="loginTab">
+                        <form onsubmit="handleLogin(event)">
+                            <div class="mb-3">
+                                <input type="text" id="loginUsername" class="form-control" placeholder="ឈ្មោះអ្នកប្រើ" required>
+                            </div>
+                            <div class="mb-3">
+                                <input type="password" id="loginPassword" class="form-control" placeholder="ពាក្យសម្ងាត់" required>
+                            </div>
+                            <button type="submit" class="btn btn-moto w-100">ចូល</button>
+                        </form>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="registerTab">
+                        <form onsubmit="handleRegister(event)">
+                            <div class="mb-3">
+                                <input type="text" id="regUsername" class="form-control" placeholder="ឈ្មោះអ្នកប្រើ" required>
+                            </div>
+                            <div class="mb-3">
+                                <input type="password" id="regPassword" class="form-control" placeholder="ពាក្យសម្ងាត់" required>
+                            </div>
+                            <button type="submit" class="btn btn-moto w-100">ចុះឈ្មោះ</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    modal.show();
+}
+
+function handleLogin(e) {
+    e.preventDefault();
+    const username = document.getElementById('loginUsername').value;
+    const password = document.getElementById('loginPassword').value;
+    
+    const user = users.find(u => u.username === username && u.password === password);
+    if (user) {
+        currentUser = { username: user.username };
+        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        bootstrap.Modal.getInstance(document.getElementById('accountModal')).hide();
+        showToast('ស្វាគមន៍មកកាន់ Moto Shop!');
+    } else {
+        alert('ឈ្មោះឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ!');
+    }
+}
+
+function handleRegister(e) {
+    e.preventDefault();
+    const username = document.getElementById('regUsername').value;
+    const password = document.getElementById('regPassword').value;
+    
+    if (users.find(u => u.username === username)) {
+        alert('ឈ្មោះនេះមានរួចហើយ!');
+        return;
+    }
+    
+    users.push({ username, password });
+    localStorage.setItem('users', JSON.stringify(users));
+    
+    currentUser = { username };
+    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+    
+    bootstrap.Modal.getInstance(document.getElementById('accountModal')).hide();
+    showToast('ចុះឈ្មោះជោគជ័យ!');
+}
+
+function logout() {
+    currentUser = null;
+    localStorage.removeItem('currentUser');
+    bootstrap.Modal.getInstance(document.getElementById('accountModal')).hide();
+    showToast('បានចាកចេញ');
+}
+
+// ==================== TOAST ====================
+function showToast(message) {
+    const toastHTML = `
+        <div class="toast align-items-center text-white bg-success border-0" role="alert">
+            <div class="d-flex">
+                <div class="toast-body">${message}</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>`;
+    
+    const toastContainer = document.querySelector('.toast-container');
+    toastContainer.insertAdjacentHTML('beforeend', toastHTML);
+    
+    const toastEl = toastContainer.lastElementChild;
+    const toast = new bootstrap.Toast(toastEl, { delay: 3000 });
+    toast.show();
+    
+    setTimeout(() => toastEl.remove(), 3500);
+}
+
+// ==================== INIT ====================
+document.addEventListener('DOMContentLoaded', () => {
+    renderProducts();
+    updateCartCount();
+    initSearch();
+    
+    if (users.length === 0) {
+        users.push({ username: "demo", password: "123" });
+        localStorage.setItem('users', JSON.stringify(users));
+    }
+    
+    document.addEventListener('keydown', e => {
+        if (e.ctrlKey && e.key === 'k') {
+            e.preventDefault();
+            showCart();
+        }
+    });
+});
+</script>
+</body>
+</html>
